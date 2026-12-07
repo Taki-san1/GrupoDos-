@@ -7,9 +7,9 @@ Aplicación móvil para la gestión de citas veterinarias de mascotas.
 
 - **Institución:** Universidad del Valle - Sede Yumbo
 - **Asignatura:** Desarrollo de Aplicaciones para Dispositivos Móviles
-- **Proyecto:** Miniproyecto 1
+- **Proyecto:** Miniproyecto 2
 - **Nombre:** DogApp
-- **Versión:** 1.0
+- **Versión:** 2.0
 
 ## Descripción
 
@@ -92,7 +92,10 @@ Se utiliza para consultar razas e imágenes de perros.
 Universidad del Valle - Sede Yumbo.
 
 **Integrantes:**  
-- Completar con los integrantes del equipo.
+Santiago Bermúdez Sabogal
+Sebastian Urbano Millan
+Daniel Alejandro Garcia Chamorro
+Maria Jose Herrera
 
 ## Estado del proyecto
 

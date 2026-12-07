@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "673809252087",
+    "project_id": "dogapp-475fb",
+    "storage_bucket": "dogapp-475fb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:673809252087:android:9fcd034113190c4dd41df2",
+        "android_client_info": {
+          "package_name": "com.grupodos.dogapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdAHRdxFnlInsY5cA2zKeDQTSLjmRWXuY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

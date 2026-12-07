@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentEditarCitaBinding
@@ -18,6 +19,7 @@ import com.example.dogapp.model.Cita
 import com.example.dogapp.utils.Constants
 import com.example.dogapp.viewmodel.DogViewModel
 
+@AndroidEntryPoint
 class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
 
     private var _binding: FragmentEditarCitaBinding? = null

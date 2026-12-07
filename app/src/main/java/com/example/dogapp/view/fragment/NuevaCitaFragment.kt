@@ -9,6 +9,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.databinding.FragmentNuevaCitaBinding
@@ -16,6 +17,7 @@ import com.example.dogapp.model.Cita
 import com.example.dogapp.utils.Constants
 import com.example.dogapp.viewmodel.DogViewModel
 
+@AndroidEntryPoint
 class NuevaCitaFragment : Fragment() {
 
     private var _binding: FragmentNuevaCitaBinding? = null

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
@@ -19,6 +20,7 @@ import com.example.dogapp.utils.volverAtras
 import com.example.dogapp.viewmodel.DogViewModel
 
 /** HU 4.0: presenta el detalle y permite eliminar o editar la cita seleccionada. */
+@AndroidEntryPoint
 class DetalleCitaFragment : Fragment() {
 
     private var _binding: FragmentDetalleCitaBinding? = null

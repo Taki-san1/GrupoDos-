@@ -1,23 +1,53 @@
 package com.example.dogapp.repository
 
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.asLiveData
 import com.example.dogapp.data.CitaDao
 import com.example.dogapp.model.BreedsResponse
 import com.example.dogapp.model.Cita
+import com.example.dogapp.model.CitaFirestore
 import com.example.dogapp.model.DogImageResponse
 import com.example.dogapp.webservice.ApiService
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-/** Fuente de datos única: Room para las citas y Dog CEO para razas e imágenes. */
-class DogRepository(
+/** Coordina las citas de Firestore, el turno local de Room y la API Dog CEO. */
+class DogRepository @Inject constructor(
     private val citaDao: CitaDao,
-    private val apiService: ApiService
+    private val apiService: ApiService,
+    private val firestore: FirebaseFirestore
 ) {
-    val citas: LiveData<List<Cita>> = citaDao.observarCitas()
+    private val coleccionCitas = firestore.collection("citas")
+
+    val citas: LiveData<List<Cita>> = callbackFlow {
+        val listener = coleccionCitas.addSnapshotListener { snapshot, error ->
+            if (error != null) {
+                close(error)
+            } else {
+                val lista = snapshot?.documents.orEmpty().mapNotNull { documento ->
+                    documento.toObject(CitaFirestore::class.java)?.toCita()
+                }
+                trySend(lista)
+            }
+        }
+        awaitClose { listener.remove() }
+    }.conflate().asLiveData()
 
     suspend fun obtenerCita(id: Int): Cita? = withContext(Dispatchers.IO) {
-        citaDao.obtenerPorId(id)
+        coleccionCitas.whereEqualTo("id", id)
+            .limit(1)
+            .get()
+            .await()
+            .documents
+            .firstOrNull()
+            ?.toObject(CitaFirestore::class.java)
+            ?.toCita()
     }
 
     suspend fun obtenerRazas(): List<String> = withContext(Dispatchers.IO) {
@@ -34,16 +64,28 @@ class DogRepository(
     suspend fun guardarCita(cita: Cita): Cita = withContext(Dispatchers.IO) {
         val citaConImagen = cita.copy(imagenUrl = consultarImagen(cita.raza))
         val id = citaDao.insertar(citaConImagen)
-        citaConImagen.copy(id = id.toInt())
+        val citaConTurno = citaConImagen.copy(id = id.toInt())
+        coleccionCitas.add(CitaFirestore.from(citaConTurno)).await()
+        citaConTurno
     }
 
     suspend fun actualizarCita(cita: Cita): Cita = withContext(Dispatchers.IO) {
         val citaConImagen = cita.copy(imagenUrl = consultarImagen(cita.raza))
+        val documento = coleccionCitas.whereEqualTo("id", cita.id)
+            .limit(1)
+            .get()
+            .await()
+            .documents
+            .firstOrNull()
+            ?: error("No se encontró la cita en Firestore.")
+        documento.reference.set(CitaFirestore.from(citaConImagen)).await()
         citaDao.actualizar(citaConImagen)
         citaConImagen
     }
 
     suspend fun eliminarCita(cita: Cita) = withContext(Dispatchers.IO) {
+        val documentos = coleccionCitas.whereEqualTo("id", cita.id).get().await()
+        documentos.documents.forEach { it.reference.delete().await() }
         citaDao.eliminar(cita)
     }
 

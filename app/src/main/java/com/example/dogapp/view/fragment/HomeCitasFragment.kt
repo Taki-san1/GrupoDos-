@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.dogapp.databinding.FragmentHomeCitasBinding
@@ -15,6 +16,7 @@ import com.example.dogapp.utils.irANuevaCita
 import com.example.dogapp.viewmodel.DogViewModel
 
 /** HU 2.0: lista las citas observando los cambios de Room. */
+@AndroidEntryPoint
 class HomeCitasFragment : Fragment() {
 
     private var _binding: FragmentHomeCitasBinding? = null

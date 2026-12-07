@@ -1,6 +1,9 @@
 plugins {
     id("com.android.application")
     id("com.android.legacy-kapt")
+    id("com.google.dagger.hilt.android")
+    id("com.google.gms.google-services")
+    id("jacoco")
 }
 
 android {
@@ -9,8 +12,8 @@ android {
 
     defaultConfig {
         applicationId = "com.grupodos.dogapp"
-        // Room 2.8.x requiere API 23 como mínimo.
-        minSdk = 23
+        // Firebase Authentication requiere API 24; Room 2.8.x requiere API 23.
+        minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -55,6 +58,7 @@ dependencies {
 
     // Corrutinas
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
 
     // Carga de imágenes
     implementation("com.github.bumptech.glide:glide:4.16.0")
@@ -64,4 +68,43 @@ dependencies {
 
     // Autenticación biométrica
     implementation("androidx.biometric:biometric:1.1.0")
+
+    // Firebase: persistencia remota y autenticación compartida con HU 1
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-auth")
+
+    // Inyección de dependencias
+    implementation("com.google.dagger:hilt-android:2.61")
+    kapt("com.google.dagger:hilt-compiler:2.61")
+
+    // Pruebas unitarias de ViewModel y Repository
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:5.20.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.4.0")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+}
+
+jacoco {
+    toolVersion = "0.8.10"
+}
+
+tasks.register<org.gradle.testing.jacoco.tasks.JacocoReport>("jacocoTestReport") {
+    group = "verification"
+    description = "Genera el reporte JaCoCo de cobertura para DogViewModel."
+    dependsOn("testDebugUnitTest")
+
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+
+    classDirectories.setFrom(
+        fileTree(layout.buildDirectory.dir("intermediates/classes/debug/transformDebugClassesWithAsm/dirs")) {
+            include("**/com/example/dogapp/viewmodel/**")
+        }
+    )
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(layout.buildDirectory.file("jacoco/testDebugUnitTest.exec"))
 }

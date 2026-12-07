@@ -1,21 +1,19 @@
 package com.example.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.dogapp.data.DogAppDB
 import com.example.dogapp.model.Cita
 import com.example.dogapp.repository.DogRepository
-import com.example.dogapp.webservice.ApiUtils
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-class DogViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = DogRepository(
-        DogAppDB.getDatabase(application).citaDao(),
-        ApiUtils.getApiService()
-    )
+@HiltViewModel
+class DogViewModel @Inject constructor(
+    private val repository: DogRepository
+) : ViewModel() {
 
     val citas: LiveData<List<Cita>> = repository.citas
     private val _razas = MutableLiveData<List<String>>()

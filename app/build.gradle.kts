@@ -78,7 +78,7 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.61")
     kapt("com.google.dagger:hilt-compiler:2.61")
 
-    // Pruebas unitarias de ViewModel y Repository
+    // Pruebas unitarias del ViewModel
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.mockito:mockito-core:5.20.0")
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.4.0")

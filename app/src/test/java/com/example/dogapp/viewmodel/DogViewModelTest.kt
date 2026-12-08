@@ -33,6 +33,7 @@ class DogViewModelTest {
     fun setUp() {
         repository = mock()
         whenever(repository.citas).thenReturn(MutableLiveData(emptyList()))
+        whenever(repository.errorObservacionCitas).thenReturn(MutableLiveData<String?>(null))
         viewModel = DogViewModel(repository)
     }
 
@@ -48,6 +49,18 @@ class DogViewModelTest {
             assertEquals(razas, viewModel.razas.value)
             assertFalse(viewModel.isLoading.value ?: true)
             assertNull(viewModel.error.value)
+        }
+
+    @Test
+    fun cargarRazas_siRepositorioFalla_publicaErrorYDetieneLaCarga() =
+        runTest(mainDispatcherRule.dispatcher) {
+            whenever(repository.obtenerRazas()).thenThrow(IllegalStateException("Sin conexión"))
+
+            viewModel.cargarRazas()
+            advanceUntilIdle()
+
+            assertEquals("Sin conexión", viewModel.error.value)
+            assertFalse(viewModel.isLoading.value ?: true)
         }
 
     @Test
@@ -92,10 +105,10 @@ class DogViewModelTest {
     @Test
     fun obtenerCita_entregaLaCitaAlCallback() = runTest(mainDispatcherRule.dispatcher) {
         val cita = citaDePrueba()
-        whenever(repository.obtenerCita(cita.id)).thenReturn(cita)
+        whenever(repository.obtenerCita(cita.firestoreId)).thenReturn(cita)
         var resultado: Cita? = null
 
-        viewModel.obtenerCita(cita.id) { resultado = it }
+        viewModel.obtenerCita(cita.firestoreId) { resultado = it }
         advanceUntilIdle()
 
         assertEquals(cita, resultado)
@@ -122,5 +135,7 @@ class DogViewModelTest {
         nombrePropietario = "Santiago",
         telefono = "3001234567",
         sintoma = "Control general"
-    )
+    ).apply {
+        firestoreId = "cita-documento-1"
+    }
 }

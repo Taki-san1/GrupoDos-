@@ -302,7 +302,7 @@ class NuevaCitaFragment : Fragment() {
         }
     }
 
-    // HU 3.5: Guardar la cita mediante Room
+    // HU 3.5: ViewModel coordina el guardado; Room genera el turno y Firestore persiste la cita.
     private fun guardarCita() {
 
         val nuevaCita = Cita(

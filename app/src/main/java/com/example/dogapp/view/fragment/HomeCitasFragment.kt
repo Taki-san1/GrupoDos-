@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import dagger.hilt.android.AndroidEntryPoint
@@ -15,7 +16,7 @@ import com.example.dogapp.utils.irADetalle
 import com.example.dogapp.utils.irANuevaCita
 import com.example.dogapp.viewmodel.DogViewModel
 
-/** HU 2.0: lista las citas observando los cambios de Room. */
+/** HU 2.0: muestra las citas de Firestore observadas mediante el ViewModel. */
 @AndroidEntryPoint
 class HomeCitasFragment : Fragment() {
 
@@ -62,6 +63,16 @@ class HomeCitasFragment : Fragment() {
             }
             binding.tvSinCitas.visibility =
                 if (listaCitas.isEmpty()) View.VISIBLE else View.GONE
+        }
+
+        dogViewModel.errorObservacionCitas.observe(viewLifecycleOwner) { mensaje ->
+            if (!mensaje.isNullOrBlank()) {
+                Toast.makeText(
+                    requireContext(),
+                    mensaje,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
     }
 

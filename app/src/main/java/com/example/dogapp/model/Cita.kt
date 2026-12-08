@@ -1,10 +1,11 @@
 package com.example.dogapp.model
 
 import androidx.room.Entity
+import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import java.io.Serializable
 
-/** Registro local de una cita. El id autogenerado también se muestra como turno. */
+/** Modelo de cita. Room genera el turno local; Firestore conserva su propio ID de documento. */
 @Entity(tableName = "citas")
 data class Cita(
     @PrimaryKey(autoGenerate = true)
@@ -15,4 +16,7 @@ data class Cita(
     val telefono: String,
     val sintoma: String,
     val imagenUrl: String = ""
-) : Serializable
+) : Serializable {
+    @Ignore
+    var firestoreId: String = ""
+}

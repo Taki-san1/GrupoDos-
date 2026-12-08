@@ -33,7 +33,7 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
     private val camposVisitados = mutableSetOf<Int>()
 
     companion object {
-        const val ARG_CITA_ID = Constants.CLAVE_CITA_ID
+        const val ARG_CITA_FIRESTORE_ID = Constants.CLAVE_CITA_FIRESTORE_ID
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -142,9 +142,9 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
 
 
 private fun cargarCita() {
-    val idCita = arguments?.getInt(ARG_CITA_ID, -1) ?: -1
+    val firestoreId = arguments?.getString(ARG_CITA_FIRESTORE_ID).orEmpty()
 
-    if (idCita <= 0) {
+    if (firestoreId.isBlank()) {
         Toast.makeText(
             requireContext(),
             "No se recibió una cita válida para editar",
@@ -155,7 +155,7 @@ private fun cargarCita() {
         return
     }
 
-    dogViewModel.obtenerCita(idCita) { cita ->
+    dogViewModel.obtenerCita(firestoreId) { cita ->
 
         if (cita == null) {
             Toast.makeText(
@@ -280,7 +280,9 @@ private fun cargarCita() {
             raza = binding.actvRaza.text.toString().trim(),
             nombrePropietario = binding.etPropietario.text.toString().trim(),
             telefono = binding.etTelefono.text.toString().trim()
-        )
+        ).apply {
+            firestoreId = cita.firestoreId
+        }
 
         dogViewModel.limpiarEstadoOperacion()
         dogViewModel.actualizarCita(citaActualizada)

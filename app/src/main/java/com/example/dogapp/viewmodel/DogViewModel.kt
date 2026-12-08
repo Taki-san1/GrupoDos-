@@ -16,6 +16,7 @@ class DogViewModel @Inject constructor(
 ) : ViewModel() {
 
     val citas: LiveData<List<Cita>> = repository.citas
+    val errorObservacionCitas: LiveData<String?> = repository.errorObservacionCitas
     private val _razas = MutableLiveData<List<String>>()
     val razas: LiveData<List<String>> = _razas
     private val _isLoading = MutableLiveData(false)
@@ -29,8 +30,8 @@ class DogViewModel @Inject constructor(
         _razas.value = repository.obtenerRazas()
     }
 
-    fun obtenerCita(id: Int, alObtener: (Cita?) -> Unit) = ejecutarOperacion {
-        alObtener(repository.obtenerCita(id))
+    fun obtenerCita(firestoreId: String, alObtener: (Cita?) -> Unit) = ejecutarOperacion {
+        alObtener(repository.obtenerCita(firestoreId))
     }
 
     fun guardarCita(cita: Cita) = ejecutarOperacion {

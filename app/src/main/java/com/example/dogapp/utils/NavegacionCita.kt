@@ -29,7 +29,10 @@ fun Fragment.irAEditar(cita: Cita) =
     navegarDesde(
         R.id.detalleCitaFragment,
         R.id.action_detalleCitaFragment_to_editarCitaFragment,
-        bundleOf(Constants.CLAVE_CITA to cita, Constants.CLAVE_CITA_ID to cita.id)
+        bundleOf(
+            Constants.CLAVE_CITA to cita,
+            Constants.CLAVE_CITA_FIRESTORE_ID to cita.firestoreId
+        )
     )
 
 /** HU 5 -> HU 2: después de guardar la edición (criterio 8). */

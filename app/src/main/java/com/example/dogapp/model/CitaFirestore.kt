@@ -10,7 +10,7 @@ data class CitaFirestore(
     val sintoma: String = "",
     val imagenUrl: String = ""
 ) {
-    fun toCita(): Cita = Cita(
+    fun toCita(firestoreId: String): Cita = Cita(
         id = id,
         nombreMascota = nombreMascota,
         raza = raza,
@@ -18,7 +18,9 @@ data class CitaFirestore(
         telefono = telefono,
         sintoma = sintoma,
         imagenUrl = imagenUrl
-    )
+    ).apply {
+        this.firestoreId = firestoreId
+    }
 
     companion object {
         fun from(cita: Cita): CitaFirestore = CitaFirestore(

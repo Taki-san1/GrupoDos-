@@ -13,16 +13,17 @@
         android:id="@+id/ivPerro"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="56dp"
         android:adjustViewBounds="true"
         android:contentDescription="@null"
         android:scaleType="fitEnd"
         android:src="@drawable/perro_header"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.75" />
+        app:layout_constraintWidth_percent="0.64" />
 
-    <!-- Criterio 3: título blanco bold con fuente externa, centrado bajo la imagen -->
+    <!-- Criterio 3: título blanco con fuente externa Lilita One (ya es una letra gruesa),
+         centrado y a la altura del cuello del perro, como en el ejemplo de la HU -->
     <TextView
         android:id="@+id/tvTitulo"
         android:layout_width="wrap_content"
@@ -30,11 +31,11 @@
         android:fontFamily="@font/font_dogapp"
         android:text="@string/titulo_dogapp"
         android:textColor="@color/white"
-        android:textSize="52sp"
-        android:textStyle="bold"
+        android:layout_marginBottom="8dp"
+        android:textSize="64sp"
+        app:layout_constraintBottom_toBottomOf="@id/ivPerro"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivPerro" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- Criterio 4: animación de huella en la parte inferior central -->
     <com.airbnb.lottie.LottieAnimationView

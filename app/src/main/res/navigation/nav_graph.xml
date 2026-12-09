@@ -62,7 +62,8 @@
             app:destination="@id/editarCitaFragment" />
     </fragment>
 
-    <!-- HU 5.0 Editar Cita. Al guardar vuelve al Home (criterio 8). -->
+    <!-- HU 5.0 Editar Cita. Recibe la cita y su identificador de Firestore
+         (Constants.CLAVE_CITA_FIRESTORE_ID). Al guardar vuelve al Home (criterio 8). -->
     <fragment
         android:id="@+id/editarCitaFragment"
         android:name="com.example.dogapp.view.fragment.EditarCitaFragment"
@@ -71,15 +72,9 @@
             android:name="cita"
             app:argType="com.example.dogapp.model.Cita" />
         <argument
-            android:name="citaId"
-            android:defaultValue="-1"
-            app:argType="integer" />
-
-        <action
-            android:id="@+id/action_editarCitaFragment_to_homeCitasFragment"
-            app:destination="@id/homeCitasFragment"
-            app:popUpTo="@id/homeCitasFragment"
-            app:popUpToInclusive="true" />
+            android:name="citaFirestoreId"
+            android:defaultValue=""
+            app:argType="string" />
     </fragment>
 
 </navigation>

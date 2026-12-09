@@ -8,7 +8,7 @@ import com.example.dogapp.R
 import com.example.dogapp.model.Cita
 
 /*
- * Navegación entre las cinco pantallas de DogApp.
+ * Navegación entre las pantallas de citas de DogApp (Home, Nueva Cita, Detalle y Editar).
  * Úsenlas desde los Fragments para que todos naveguen y pasen la cita igual.
  */
 
@@ -34,15 +34,6 @@ fun Fragment.irAEditar(cita: Cita) =
             Constants.CLAVE_CITA_FIRESTORE_ID to cita.firestoreId
         )
     )
-
-/** HU 5 -> HU 2: después de guardar la edición (criterio 8). */
-fun Fragment.irAlHomeDespuesDeEditar() =
-    navegarDesde(R.id.editarCitaFragment, R.id.action_editarCitaFragment_to_homeCitasFragment)
-
-/** HU 3 y HU 4 -> HU 2: después de guardar una cita nueva o de eliminar. */
-fun Fragment.volverAlHome() {
-    findNavController().popBackStack(R.id.homeCitasFragment, false)
-}
 
 /** Flecha rosada de las toolbars: vuelve a la pantalla anterior. */
 fun Fragment.volverAtras() {

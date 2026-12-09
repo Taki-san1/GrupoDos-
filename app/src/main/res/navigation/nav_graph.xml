@@ -2,7 +2,20 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/loginFragment">
+    app:startDestination="@id/splashFragment">
+
+    <!-- HU 0.1 Splash: destino inicial. Se saca de la pila al ir al Login,
+         así Atrás en el Login sale de la app y no vuelve al Splash (criterio 5). -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.dogapp.view.fragment.SplashFragment"
+        android:label="Splash">
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <!-- HU 1.0 Login -->
     <fragment

@@ -3,4 +3,6 @@
     <string name="app_name">dogApp</string>
     <string name="titulo_dogapp">DogApp</string>
     <string name="desc_huella">Iniciar sesión con huella digital</string>
+    <!-- HU 0.1: descripción del ícono animado del Splash -->
+    <string name="desc_splash">Perro animado de DogApp</string>
 </resources>

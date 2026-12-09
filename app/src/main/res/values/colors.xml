@@ -20,4 +20,6 @@
     <color name="azul_oscuro">#263238</color>
     <!-- Animación de la huella en el Login -->
     <color name="huella_turquesa">#3CC8B4</color>
+    <!-- HU 0.1: fondo azul oscuro del Splash (tomado del pantallazo de la HU) -->
+    <color name="azul_splash">#212930</color>
 </resources>

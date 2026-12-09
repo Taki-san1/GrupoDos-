@@ -1,54 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- HU 1.0: Ventana Login. Fondo gris oscuro y sin toolbar (criterio 1). -->
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- HU 1.0: Ventana Login y Registro. El ScrollView permite ver el botón cuando el teclado está abierto. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gris_oscuro">
+    android:background="@color/gris_oscuro"
+    android:fillViewport="true">
 
-    <!-- Criterio 2: cabeza del perro con fondo transparente, arriba a la derecha.
-         El ancho es un porcentaje de la pantalla para que escale en cualquier tamaño. -->
-    <ImageView
-        android:id="@+id/ivPerro"
-        android:layout_width="0dp"
+    <!-- Criterio 1: fondo gris oscuro y sin ningún tipo de toolbar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="56dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="@null"
-        android:scaleType="fitEnd"
-        android:src="@drawable/perro_header"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.64" />
+        android:paddingBottom="24dp">
 
-    <!-- Criterio 3: título blanco con fuente externa Lilita One (ya es una letra gruesa),
-         centrado y a la altura del cuello del perro, como en el ejemplo de la HU -->
-    <TextView
-        android:id="@+id/tvTitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/font_dogapp"
-        android:text="@string/titulo_dogapp"
-        android:textColor="@color/white"
-        android:layout_marginBottom="8dp"
-        android:textSize="64sp"
-        app:layout_constraintBottom_toBottomOf="@id/ivPerro"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        <!-- Criterio 2: cabeza del perro con fondo transparente, arriba a la derecha.
+             El ancho es un porcentaje de la pantalla para que escale en cualquier tamaño. -->
+        <ImageView
+            android:id="@+id/ivPerro"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:scaleType="fitEnd"
+            android:src="@drawable/perro_header"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.40" />
 
-    <!-- Criterio 4: animación de huella en la parte inferior central -->
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieHuella"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
-        android:layout_marginBottom="64dp"
-        android:contentDescription="@string/desc_huella"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        app:lottie_rawRes="@raw/huella_lottie" />
+        <!-- Criterio 3: título blanco con la fuente externa Lilita One (letra gruesa),
+             centrado y debajo de la imagen del perro, como en el ejemplo de la HU -->
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/font_dogapp"
+            android:text="@string/titulo_dogapp"
+            android:textColor="@color/white"
+            android:textSize="48sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivPerro" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Criterio 4: Email con hint blanco que sube al tener el foco y borde blanco al enfocar.
+             Máximo 40 caracteres, incluyendo espacios. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEmail"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="16dp"
+            android:hint="@string/hint_email"
+            android:textColorHint="@color/white"
+            app:boxStrokeColor="@color/selector_borde_campo"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:cursorColor="@color/white"
+            app:hintTextColor="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitulo">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:maxLength="40"
+                android:maxLines="1"
+                android:textColor="@color/white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Criterios 5 y 6: Password con hint blanco y borde blanco al enfocar.
+             numberPassword solo deja escribir números y maxLength no deja pasar de 6. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPassword"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="16dp"
+            android:hint="@string/hint_password"
+            android:textColorHint="@color/white"
+            app:boxStrokeColor="@color/selector_borde_campo"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:cursorColor="@color/white"
+            app:hintTextColor="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilEmail">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="numberPassword"
+                android:maxLength="6"
+                android:maxLines="1"
+                android:textColor="@color/white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Criterios 8 y 9: botón naranja con bordes redondeados. Empieza inactivo;
+             al habilitarse el texto pasa a blanco (selector) y bold (LoginFragment). -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogin"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginTop="48dp"
+            android:layout_marginEnd="32dp"
+            android:enabled="false"
+            android:text="@string/boton_login"
+            android:textAllCaps="false"
+            android:textColor="@color/selector_texto_login"
+            android:textSize="16sp"
+            app:backgroundTint="@color/naranja_login"
+            app:cornerRadius="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilPassword" />
+
+        <!-- Criterios 12 y 13: texto blanco que funciona como botón, en la parte inferior.
+             Empieza inactivo y se habilita cuando Email y Password están llenos. -->
+        <TextView
+            android:id="@+id/tvRegistrate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="?attr/selectableItemBackground"
+            android:enabled="false"
+            android:padding="8dp"
+            android:text="@string/registrate"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLogin" />
+
+        <!-- Se muestra mientras Firebase valida la información -->
+        <ProgressBar
+            android:id="@+id/progressLogin"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="8dp"
+            android:indeterminateTint="@color/white"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvRegistrate" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

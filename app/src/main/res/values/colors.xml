@@ -18,8 +18,11 @@
     <color name="gris_hint">#79747E</color>
     <!-- FAB de editar en Detalle (HU 4) -->
     <color name="azul_oscuro">#263238</color>
-    <!-- Animación de la huella en el Login -->
-    <color name="huella_turquesa">#3CC8B4</color>
+    <!-- HU 1.0: botón Login naranja, texto del botón inactivo y borde de los campos sin foco
+         (colores tomados del pantallazo de la HU) -->
+    <color name="naranja_login">#EF5860</color>
+    <color name="texto_login_inactivo">#A8464E</color>
+    <color name="borde_campo_login">#3A444C</color>
     <!-- HU 0.1: fondo azul oscuro del Splash (tomado del pantallazo de la HU) -->
     <color name="azul_splash">#212930</color>
 </resources>

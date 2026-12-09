@@ -2,7 +2,13 @@
     <!-- HU 1 criterio 7: nombre de la app bajo el ícono -->
     <string name="app_name">dogApp</string>
     <string name="titulo_dogapp">DogApp</string>
-    <string name="desc_huella">Iniciar sesión con huella digital</string>
     <!-- HU 0.1: descripción del ícono animado del Splash -->
     <string name="desc_splash">Perro animado de DogApp</string>
+    <!-- HU 1.0: Login y Registro -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="boton_login">Login</string>
+    <string name="registrate">Regístrate</string>
+    <string name="login_incorrecto">Login incorrecto</string>
+    <string name="error_registro">Error en el registro</string>
 </resources>

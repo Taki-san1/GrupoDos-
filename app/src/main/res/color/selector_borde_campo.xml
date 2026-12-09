@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HU 1.0 criterios 4 y 5: borde blanco cuando el campo tiene el foco -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/white" android:state_focused="true" />
+    <item android:color="@color/white" android:state_hovered="true" />
+    <item android:color="@color/borde_campo_login" />
+</selector>

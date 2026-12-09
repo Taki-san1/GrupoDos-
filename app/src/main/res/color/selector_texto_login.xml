@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HU 1.0 criterios 8 y 9: texto apagado si el botón está inactivo, blanco si está habilitado -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/texto_login_inactivo" android:state_enabled="false" />
+    <item android:color="@color/white" />
+</selector>

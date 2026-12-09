@@ -1,29 +1,27 @@
 package com.example.dogapp.view.fragment
 
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricPrompt
-import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
-import dagger.hilt.android.AndroidEntryPoint
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.airbnb.lottie.LottieProperty
-import com.airbnb.lottie.model.KeyPath
 import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentLoginBinding
+import com.example.dogapp.viewmodel.LoginViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-/** HU 1.0: Ventana Login con autenticación biométrica. */
+/** HU 1.0: Ventana Login y Registro con Firebase Authentication. */
 @AndroidEntryPoint
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
+    private val loginViewModel: LoginViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -34,56 +32,78 @@ class LoginFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        // Cambia el color de la animación para que se vea sobre el fondo oscuro
-        binding.lottieHuella.addValueCallback(
-            KeyPath("**"), LottieProperty.COLOR_FILTER
-        ) {
-            PorterDuffColorFilter(
-                ContextCompat.getColor(requireContext(), R.color.huella_turquesa),
-                PorterDuff.Mode.SRC_ATOP
-            )
-        }
-
-        // Criterio 5: al tocar la huella se abre el diálogo biométrico
-        binding.lottieHuella.setOnClickListener { mostrarDialogoBiometrico() }
+        controladores()
+        observadorViewModel()
     }
 
-    private fun mostrarDialogoBiometrico() {
-        val autenticadores = BiometricManager.Authenticators.BIOMETRIC_STRONG
-        val puedeAutenticar = BiometricManager.from(requireContext())
-            .canAuthenticate(autenticadores)
+    private fun controladores() {
+        // Criterios 8, 9, 12 y 13: cada cambio en los campos revisa si ambos están llenos
+        binding.etEmail.doAfterTextChanged { validarCampos() }
+        binding.etPassword.doAfterTextChanged { validarCampos() }
 
-        if (puedeAutenticar != BiometricManager.BIOMETRIC_SUCCESS) {
-            Toast.makeText(
-                requireContext(),
-                "Este dispositivo no tiene huella disponible o configurada",
-                Toast.LENGTH_LONG
-            ).show()
-            return
+        // Criterios 10 y 11
+        binding.btnLogin.setOnClickListener {
+            loginViewModel.iniciarSesion(emailIngresado(), passwordIngresado())
         }
 
-        val executor = ContextCompat.getMainExecutor(requireContext())
-        val biometricPrompt = BiometricPrompt(this, executor,
-            object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(
-                    result: BiometricPrompt.AuthenticationResult
-                ) {
-                    // Criterio 6: huella correcta -> HU 2.0 Home Administrador de Citas
-                    findNavController().navigate(R.id.action_loginFragment_to_homeCitasFragment)
-                }
-                // Si la huella es incorrecta, el propio sistema muestra el error.
-                // Si el usuario pulsa "Cancelar", el diálogo se cierra solo.
-            })
+        // Criterios 14 y 15
+        binding.tvRegistrate.setOnClickListener {
+            loginViewModel.registrarUsuario(emailIngresado(), passwordIngresado())
+        }
+    }
 
-        val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Autenticación con Biometría")
-            .setSubtitle("Ingrese su huella digital")
-            .setNegativeButtonText("Cancelar")
-            .setAllowedAuthenticators(autenticadores)
-            .build()
+    private fun observadorViewModel() {
+        loginViewModel.camposLlenos.observe(viewLifecycleOwner) { llenos ->
+            binding.btnLogin.isEnabled = llenos
+            // Criterio 9: el texto "Login" queda en blanco bold solo cuando se habilita
+            binding.btnLogin.setTypeface(null, if (llenos) Typeface.BOLD else Typeface.NORMAL)
+            binding.tvRegistrate.isEnabled = llenos
+        }
 
-        biometricPrompt.authenticate(promptInfo)
+        loginViewModel.resultadoLogin.observe(viewLifecycleOwner) { exitoso ->
+            when (exitoso) {
+                true -> irAlHome()
+                false -> mostrarMensaje(getString(R.string.login_incorrecto))
+                null -> Unit
+            }
+            if (exitoso != null) loginViewModel.limpiarResultados()
+        }
+
+        loginViewModel.resultadoRegistro.observe(viewLifecycleOwner) { exitoso ->
+            when (exitoso) {
+                true -> irAlHome()
+                false -> mostrarMensaje(getString(R.string.error_registro))
+                null -> Unit
+            }
+            if (exitoso != null) loginViewModel.limpiarResultados()
+        }
+
+        loginViewModel.isLoading.observe(viewLifecycleOwner) { cargando ->
+            binding.progressLogin.visibility = if (cargando) View.VISIBLE else View.GONE
+            // Mientras Firebase responde no se puede volver a pulsar
+            binding.btnLogin.isClickable = !cargando
+            binding.tvRegistrate.isClickable = !cargando
+        }
+    }
+
+    private fun validarCampos() {
+        loginViewModel.validarCampos(emailIngresado(), passwordIngresado())
+    }
+
+    private fun emailIngresado() = binding.etEmail.text?.toString().orEmpty()
+
+    private fun passwordIngresado() = binding.etPassword.text?.toString().orEmpty()
+
+    private fun mostrarMensaje(mensaje: String) {
+        Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
+    }
+
+    /** Criterios 10 y 15: va al Home. La acción saca el Login de la pila (HU 2.0 criterio 1). */
+    private fun irAlHome() {
+        val navController = findNavController()
+        if (navController.currentDestination?.id == R.id.loginFragment) {
+            navController.navigate(R.id.action_loginFragment_to_homeCitasFragment)
+        }
     }
 
     override fun onDestroyView() {

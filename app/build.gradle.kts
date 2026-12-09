@@ -66,9 +66,6 @@ dependencies {
     // Animación Lottie
     implementation("com.airbnb.android:lottie:6.6.7")
 
-    // Autenticación biométrica
-    implementation("androidx.biometric:biometric:1.1.0")
-
     // Firebase: persistencia remota y autenticación compartida con HU 1
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-firestore")

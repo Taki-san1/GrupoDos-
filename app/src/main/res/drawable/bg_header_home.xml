@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Header del Home: solo la esquina inferior izquierda curva (HU 2 criterio 2) -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/gris_oscuro" />
-    <corners
-        android:bottomLeftRadius="110dp"
-        android:bottomRightRadius="0dp"
-        android:topLeftRadius="0dp"
-        android:topRightRadius="0dp" />
-</shape>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="140dp"
+    android:viewportWidth="360"
+    android:viewportHeight="140">
+    <path
+        android:fillColor="@color/gris_oscuro"
+        android:pathData="M0,0 H360 V140 H80 C35.8,140 0,118.5 0,92 Z" />
+</vector>

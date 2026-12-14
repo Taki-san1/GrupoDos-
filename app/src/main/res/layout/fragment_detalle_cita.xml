@@ -24,7 +24,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Volver al Home"
+            android:contentDescription="@string/detalle_volver"
             android:padding="12dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -36,6 +36,8 @@
             android:id="@+id/tvTituloDetalle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="60dp"
+            android:layout_marginEnd="60dp"
             android:ellipsize="end"
             android:gravity="center"
             android:maxLines="1"
@@ -44,7 +46,7 @@
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/btnVolver"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -75,8 +77,8 @@
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="1dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="3dp"
                 app:cardUseCompatPadding="false">
 
                 <FrameLayout
@@ -186,7 +188,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginBottom="24dp"
-        android:contentDescription="Eliminar cita"
+        android:contentDescription="@string/detalle_eliminar"
         app:backgroundTint="@color/rosado"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -199,7 +201,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
-        android:contentDescription="Editar cita"
+        android:contentDescription="@string/detalle_editar"
         app:backgroundTint="@color/azul_oscuro"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

@@ -18,4 +18,18 @@
     <string name="home_nueva_cita">Nueva cita</string>
     <string name="home_imagen_mascota">Imagen de %1$s</string>
     <string name="home_turno"># %1$d</string>
+    <!-- HU 4.0: detalle de la cita -->
+    <string name="detalle_volver">Volver al Home</string>
+    <string name="detalle_eliminar">Eliminar cita</string>
+    <string name="detalle_editar">Editar cita</string>
+    <string name="detalle_confirmar_eliminar">¿Deseas eliminar la cita de %1$s?</string>
+    <string name="detalle_cancelar">Cancelar</string>
+    <string name="detalle_confirmar">Eliminar</string>
+    <string name="detalle_sin_cita_recibida">No se recibió la cita seleccionada</string>
+    <string name="detalle_cita_no_encontrada">No se encontró la cita en Firestore.</string>
+    <string name="detalle_id_firestore_faltante">La cita no tiene identificador de Firestore.</string>
+    <string name="detalle_turno"># %1$d</string>
+    <string name="detalle_propietario">Propietario: %1$s</string>
+    <string name="detalle_telefono">Teléfono: %1$s</string>
+    <string name="detalle_imagen_mascota">Imagen de %1$s</string>
 </resources>

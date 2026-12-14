@@ -27,6 +27,7 @@ class DetalleCitaFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val dogViewModel: DogViewModel by viewModels()
+    private var citaSeleccionada: Cita? = null
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -44,25 +45,33 @@ class DetalleCitaFragment : Fragment() {
         } catch (exception: Exception) {
             Toast.makeText(
                 requireContext(),
-                "No se recibió la cita seleccionada",
+                getString(R.string.detalle_sin_cita_recibida),
                 Toast.LENGTH_LONG
             ).show()
             findNavController().navigateUp()
             return
         }
+        citaSeleccionada = cita
         mostrarDetalle(cita)
-        configurarControles(cita)
+        configurarControles()
         observarEstado()
+        cargarCitaDesdeFirestore(cita)
     }
 
     private fun mostrarDetalle(cita: Cita) {
         binding.tvTituloDetalle.text = cita.nombreMascota
-        binding.tvTurno.text = "# ${cita.id}"
+        binding.tvTurno.text = getString(R.string.detalle_turno, cita.id)
         binding.tvRaza.text = cita.raza
         binding.tvSintoma.text = cita.sintoma
-        binding.tvPropietario.text = "Propietario: ${cita.nombrePropietario}"
-        binding.tvTelefono.text = "Teléfono: ${cita.telefono}"
-        binding.ivImagenMascota.contentDescription = "Imagen de ${cita.nombreMascota}"
+        binding.tvPropietario.text = getString(
+            R.string.detalle_propietario,
+            cita.nombrePropietario
+        )
+        binding.tvTelefono.text = getString(R.string.detalle_telefono, cita.telefono)
+        binding.ivImagenMascota.contentDescription = getString(
+            R.string.detalle_imagen_mascota,
+            cita.nombreMascota
+        )
 
         Glide.with(this)
             .load(cita.imagenUrl.takeIf { it.isNotBlank() })
@@ -72,17 +81,46 @@ class DetalleCitaFragment : Fragment() {
             .into(binding.ivImagenMascota)
     }
 
-    private fun configurarControles(cita: Cita) {
+    private fun cargarCitaDesdeFirestore(citaResumen: Cita) {
+        if (citaResumen.firestoreId.isBlank()) {
+            Toast.makeText(
+                requireContext(),
+                R.string.detalle_id_firestore_faltante,
+                Toast.LENGTH_LONG
+            ).show()
+            findNavController().navigateUp()
+            return
+        }
+
+        dogViewModel.obtenerCita(citaResumen.firestoreId) { citaFirestore ->
+            if (_binding == null) return@obtenerCita
+            if (citaFirestore == null) {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.detalle_cita_no_encontrada,
+                    Toast.LENGTH_LONG
+                ).show()
+                findNavController().navigateUp()
+                return@obtenerCita
+            }
+
+            citaSeleccionada = citaFirestore
+            mostrarDetalle(citaFirestore)
+        }
+    }
+
+    private fun configurarControles() {
         binding.btnVolver.setOnClickListener {
             volverAtras()
         }
 
         binding.fabEliminar.setOnClickListener {
+            val cita = citaSeleccionada ?: return@setOnClickListener
             AlertDialog.Builder(requireContext())
-                .setTitle("Eliminar cita")
-                .setMessage("¿Deseas eliminar la cita de ${cita.nombreMascota}?")
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Eliminar") { _, _ ->
+                .setTitle(R.string.detalle_eliminar)
+                .setMessage(getString(R.string.detalle_confirmar_eliminar, cita.nombreMascota))
+                .setNegativeButton(R.string.detalle_cancelar, null)
+                .setPositiveButton(R.string.detalle_confirmar) { _, _ ->
                     dogViewModel.limpiarEstadoOperacion()
                     dogViewModel.eliminarCita(cita)
                 }
@@ -90,7 +128,7 @@ class DetalleCitaFragment : Fragment() {
         }
 
         binding.fabEditar.setOnClickListener {
-            irAEditar(cita)
+            citaSeleccionada?.let { cita -> irAEditar(cita) }
         }
     }
 
@@ -118,6 +156,7 @@ class DetalleCitaFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        citaSeleccionada = null
         _binding = null
     }
 }

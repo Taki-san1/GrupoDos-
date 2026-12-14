@@ -33,6 +33,7 @@ class DogViewModelTest {
     fun setUp() {
         repository = mock()
         whenever(repository.citas).thenReturn(MutableLiveData(emptyList()))
+        whenever(repository.cargandoCitas).thenReturn(MutableLiveData(false))
         whenever(repository.errorObservacionCitas).thenReturn(MutableLiveData<String?>(null))
         viewModel = DogViewModel(repository)
     }

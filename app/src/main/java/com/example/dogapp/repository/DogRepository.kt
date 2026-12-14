@@ -27,6 +27,7 @@ class DogRepository @Inject constructor(
 
     private val citasFirestore = FirestoreCitasLiveData(coleccionCitas)
     val citas: LiveData<List<Cita>> = citasFirestore
+    val cargandoCitas: LiveData<Boolean> = citasFirestore.cargando
     val errorObservacionCitas: LiveData<String?> = citasFirestore.error
 
     suspend fun obtenerCita(firestoreId: String): Cita? = withContext(Dispatchers.IO) {
@@ -114,6 +115,8 @@ class DogRepository @Inject constructor(
 private class FirestoreCitasLiveData(
     private val coleccionCitas: CollectionReference
 ) : LiveData<List<Cita>>() {
+    private val _cargando = MutableLiveData(true)
+    val cargando: LiveData<Boolean> = _cargando
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
     private var listener: ListenerRegistration? = null
@@ -121,17 +124,20 @@ private class FirestoreCitasLiveData(
     override fun onActive() {
         super.onActive()
         if (listener != null) return
+        _cargando.value = true
 
         listener = coleccionCitas
             .orderBy("id", Query.Direction.ASCENDING)
             .addSnapshotListener { snapshot, exception ->
                 if (exception != null) {
+                    _cargando.postValue(false)
                     _error.postValue(
                         exception.message ?: "No fue posible observar las citas en Firestore."
                     )
                     return@addSnapshotListener
                 }
 
+                _cargando.postValue(false)
                 _error.postValue(null)
                 val lista = snapshot?.documents.orEmpty().mapNotNull { documento ->
                     documento.toObject(CitaFirestore::class.java)?.toCita(documento.id)

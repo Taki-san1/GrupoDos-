@@ -16,6 +16,7 @@ class DogViewModel @Inject constructor(
 ) : ViewModel() {
 
     val citas: LiveData<List<Cita>> = repository.citas
+    val cargandoCitas: LiveData<Boolean> = repository.cargandoCitas
     val errorObservacionCitas: LiveData<String?> = repository.errorObservacionCitas
     private val _razas = MutableLiveData<List<String>>()
     val razas: LiveData<List<String>> = _razas

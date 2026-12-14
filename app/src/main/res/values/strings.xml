@@ -11,4 +11,11 @@
     <string name="registrate">Regístrate</string>
     <string name="login_incorrecto">Login incorrecto</string>
     <string name="error_registro">Error en el registro</string>
+    <!-- HU 2.0: encabezado, estados y accesibilidad del Home -->
+    <string name="home_titulo">Administrador\nde Citas</string>
+    <string name="home_sin_citas">Aún no hay citas registradas</string>
+    <string name="home_error_citas">No se pudieron cargar las citas. Revisa tu conexión.</string>
+    <string name="home_nueva_cita">Nueva cita</string>
+    <string name="home_imagen_mascota">Imagen de %1$s</string>
+    <string name="home_turno"># %1$d</string>
 </resources>

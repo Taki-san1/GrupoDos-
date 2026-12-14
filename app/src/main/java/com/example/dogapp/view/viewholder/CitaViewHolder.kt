@@ -15,8 +15,11 @@ class CitaViewHolder(
     fun mostrarCita(cita: Cita) {
         binding.tvNombreMascota.text = cita.nombreMascota
         binding.tvSintoma.text = cita.sintoma
-        binding.tvTurno.text = "# ${cita.id}"
-        binding.ivImagenMascota.contentDescription = "Imagen de ${cita.nombreMascota}"
+        binding.tvTurno.text = binding.root.context.getString(R.string.home_turno, cita.id)
+        binding.ivImagenMascota.contentDescription = binding.root.context.getString(
+            R.string.home_imagen_mascota,
+            cita.nombreMascota
+        )
 
         Glide.with(binding.root.context)
             .load(cita.imagenUrl.takeIf { it.isNotBlank() })

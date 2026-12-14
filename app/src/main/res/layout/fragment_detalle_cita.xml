@@ -4,13 +4,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo_pantalla">
+    android:background="@color/fondo_detalle">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toolbarDetalle"
         android:layout_width="0dp"
-        android:layout_height="96dp"
-        android:background="@drawable/bg_toolbar_curva"
+        android:layout_height="86dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_toolbar_detalle"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -68,21 +71,21 @@
                 android:id="@+id/cardDatosCita"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="22dp"
-                android:layout_marginTop="182dp"
-                android:layout_marginEnd="22dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="150dp"
+                android:layout_marginEnd="10dp"
                 android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
+                app:cardCornerRadius="2dp"
+                app:cardElevation="1dp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingStart="20dp"
-                    android:paddingTop="52dp"
+                    android:paddingTop="96dp"
                     android:paddingEnd="20dp"
                     android:paddingBottom="24dp">
 
@@ -140,11 +143,10 @@
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardImagenCita"
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
+                android:layout_width="190dp"
+                android:layout_height="190dp"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginStart="38dp"
-                android:layout_marginEnd="38dp"
+                android:layout_marginTop="18dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"

@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo_detalle">
+    android:background="@color/fondo_pantalla">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toolbarDetalle"
@@ -155,8 +155,8 @@
                 android:layout_gravity="top|center_horizontal"
                 android:layout_marginTop="30dp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="4dp"
                 app:cardUseCompatPadding="true">
 
                 <ImageView

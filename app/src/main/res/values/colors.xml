@@ -5,8 +5,6 @@
 
     <!-- Fondo blanco de Home, Nueva Cita, Detalle y Editar -->
     <color name="fondo_pantalla">#FFFFFF</color>
-    <!-- Fondo rosado muy claro del detalle, como en la referencia del Miniproyecto 1 -->
-    <color name="fondo_detalle">#FFF7FC</color>
     <!-- Login, header del Home y toolbars -->
     <color name="gris_oscuro">#222B31</color>
     <!-- Botones, FAB, flecha atrás, turno y línea del detalle (#F05861) -->

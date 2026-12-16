@@ -1,4 +1,3 @@
-
 package com.example.dogapp.view.fragment
 
 import android.os.Bundle
@@ -9,13 +8,14 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
-import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentNuevaCitaBinding
 import com.example.dogapp.model.Cita
 import com.example.dogapp.utils.Constants
 import com.example.dogapp.viewmodel.DogViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class NuevaCitaFragment : Fragment() {
@@ -38,11 +38,7 @@ class NuevaCitaFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentNuevaCitaBinding.inflate(
-            inflater,
-            container,
-            false
-        )
+        _binding = FragmentNuevaCitaBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -65,16 +61,13 @@ class NuevaCitaFragment : Fragment() {
         solicitarRazas()
     }
 
-    // Regresar al Home de citas
     private fun configurarBotonVolver() {
         binding.btnVolver.setOnClickListener {
-            findNavController().navigateUp()
+            findNavController().popBackStack()
         }
     }
 
-    // HU 3.2: Nombre de la mascota
     private fun configurarCampoNombre() {
-
         binding.etNombreMascota.setOnFocusChangeListener { _, tieneFoco ->
             if (!tieneFoco) nombreVisitado = true
             actualizarErrorNombre()
@@ -87,9 +80,7 @@ class NuevaCitaFragment : Fragment() {
         }
     }
 
-    // HU 3.3: Selección de raza
     private fun configurarCampoRaza() {
-
         binding.actvRaza.threshold = 2
         binding.actvRaza.setOnFocusChangeListener { _, tieneFoco ->
             if (!tieneFoco) razaVisitada = true
@@ -97,7 +88,6 @@ class NuevaCitaFragment : Fragment() {
         }
 
         binding.actvRaza.addTextChangedListener { texto ->
-
             if (binding.actvRaza.hasFocus()) razaVisitada = true
             val consulta = texto?.toString()?.trim().orEmpty()
 
@@ -118,17 +108,15 @@ class NuevaCitaFragment : Fragment() {
         }
 
         binding.actvRaza.setOnItemClickListener { _, _, _, _ ->
+            razaVisitada = true
             actualizarErrorRaza()
             validarFormulario()
         }
     }
 
     private fun observarRazas() {
-
         dogViewModel.razas.observe(viewLifecycleOwner) { razas ->
-
             if (!razas.isNullOrEmpty()) {
-
                 cargandoRazas = false
                 listaRazas = razas
 
@@ -137,10 +125,9 @@ class NuevaCitaFragment : Fragment() {
                     android.R.layout.simple_dropdown_item_1line,
                     listaRazas
                 )
-
                 binding.actvRaza.setAdapter(adaptador)
 
-                if (binding.actvRaza.text.length >= 2) {
+                if (binding.actvRaza.hasFocus() && binding.actvRaza.text.length >= 2) {
                     binding.actvRaza.post {
                         if (binding.actvRaza.hasFocus()) {
                             binding.actvRaza.showDropDown()
@@ -156,14 +143,11 @@ class NuevaCitaFragment : Fragment() {
 
     private fun solicitarRazas() {
         if (cargandoRazas || listaRazas.isNotEmpty()) return
-
         cargandoRazas = true
         dogViewModel.cargarRazas()
     }
 
-    // HU 3.4: Nombre del propietario
     private fun configurarCampoPropietario() {
-
         binding.etPropietario.setOnFocusChangeListener { _, tieneFoco ->
             if (!tieneFoco) propietarioVisitado = true
             actualizarErrorPropietario()
@@ -176,9 +160,7 @@ class NuevaCitaFragment : Fragment() {
         }
     }
 
-    // HU 3.4: Teléfono de contacto
     private fun configurarCampoTelefono() {
-
         binding.etTelefono.setOnFocusChangeListener { _, tieneFoco ->
             if (!tieneFoco) telefonoVisitado = true
             actualizarErrorTelefono()
@@ -200,8 +182,12 @@ class NuevaCitaFragment : Fragment() {
     private fun actualizarErrorRaza() {
         val raza = binding.actvRaza.text?.toString()?.trim().orEmpty()
         val razaValida = listaRazas.any { it.equals(raza, ignoreCase = true) }
-        binding.tilRaza.error =
-            if (razaVisitada && !razaValida) "Selecciona una raza de las sugerencias." else null
+        binding.tilRaza.error = when {
+            !razaVisitada -> null
+            raza.isEmpty() -> "Ingresa o selecciona una raza."
+            listaRazas.isNotEmpty() && !razaValida -> "Selecciona una raza de las sugerencias."
+            else -> null
+        }
     }
 
     private fun actualizarErrorPropietario() {
@@ -227,15 +213,17 @@ class NuevaCitaFragment : Fragment() {
         actualizarErrorTelefono()
     }
 
-    // HU 3.4: Selector de síntomas
     private fun configurarListaSintomas() {
+        val opcionesSintomas = listOf("Síntomas") + Constants.SINTOMAS
+        if (binding.actvSintoma.text.isNullOrBlank()) {
+            binding.actvSintoma.setText("Síntomas", false)
+        }
 
         val adaptador = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_dropdown_item_1line,
-            Constants.SINTOMAS
+            opcionesSintomas
         )
-
         binding.actvSintoma.setAdapter(adaptador)
 
         binding.actvSintoma.setOnClickListener {
@@ -243,53 +231,37 @@ class NuevaCitaFragment : Fragment() {
         }
     }
 
-    // HU 3.5: Validación de los campos obligatorios
     private fun validarFormulario(): Boolean {
-
-        val nombre = binding.etNombreMascota.text
-            ?.toString()?.trim().orEmpty()
-
-        val raza = binding.actvRaza.text
-            ?.toString()?.trim().orEmpty()
-
-        val propietario = binding.etPropietario.text
-            ?.toString()?.trim().orEmpty()
-
-        val telefono = binding.etTelefono.text
-            ?.toString()?.trim().orEmpty()
-
-        val razaValida = listaRazas.any {
-            it.equals(raza, ignoreCase = true)
-        }
+        val nombre = binding.etNombreMascota.text?.toString()?.trim().orEmpty()
+        val raza = binding.actvRaza.text?.toString()?.trim().orEmpty()
+        val propietario = binding.etPropietario.text?.toString()?.trim().orEmpty()
+        val telefono = binding.etTelefono.text?.toString()?.trim().orEmpty()
 
         val camposCompletos =
             nombre.isNotEmpty() &&
-            nombre.length <= 15 &&
-            razaValida &&
-            propietario.isNotEmpty() &&
-            propietario.length <= 30 &&
-            telefono.isNotEmpty() &&
-            telefono.all { it.isDigit() } &&
-            telefono.length <= 10
+                nombre.length <= 15 &&
+                raza.isNotEmpty() &&
+                propietario.isNotEmpty() &&
+                propietario.length <= 30 &&
+                telefono.isNotEmpty() &&
+                telefono.length <= 10 &&
+                telefono.all { it.isDigit() }
 
-        binding.btnGuardarCita.isEnabled = !cargandoOperacion
+        // Criterios 7 y 9: botón activo solo cuando los 4 campos están diligenciados.
+        binding.btnGuardarCita.isEnabled = camposCompletos && !cargandoOperacion
         return camposCompletos
     }
 
     private fun configurarBotonGuardar() {
-
         binding.btnGuardarCita.setOnClickListener {
-
             mostrarErroresFormulario()
 
             if (!validarFormulario()) {
                 return@setOnClickListener
             }
 
-            val sintoma = binding.actvSintoma.text
-                ?.toString()?.trim().orEmpty()
-
-            if (sintoma !in Constants.SINTOMAS) {
+            val sintoma = binding.actvSintoma.text?.toString()?.trim().orEmpty()
+            if (sintoma.isEmpty() || sintoma == "Síntomas" || sintoma !in Constants.SINTOMAS) {
                 Toast.makeText(
                     requireContext(),
                     "Selecciona un síntoma",
@@ -298,82 +270,56 @@ class NuevaCitaFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            guardarCita()
+            guardarCita(sintoma)
         }
     }
 
-    // HU 3.5: ViewModel coordina el guardado; Room genera el turno y Firestore persiste la cita.
-    private fun guardarCita() {
-
+    private fun guardarCita(sintomaSeleccionado: String) {
         val nuevaCita = Cita(
-            nombreMascota = binding.etNombreMascota.text
-                .toString().trim(),
-
-            raza = binding.actvRaza.text
-                .toString().trim(),
-
-            nombrePropietario = binding.etPropietario.text
-                .toString().trim(),
-
-            telefono = binding.etTelefono.text
-                .toString().trim(),
-
-            sintoma = binding.actvSintoma.text
-                .toString().trim()
+            nombreMascota = binding.etNombreMascota.text.toString().trim(),
+            raza = binding.actvRaza.text.toString().trim(),
+            nombrePropietario = binding.etPropietario.text.toString().trim(),
+            telefono = binding.etTelefono.text.toString().trim(),
+            sintoma = sintomaSeleccionado
         )
 
         binding.btnGuardarCita.isEnabled = false
-
         dogViewModel.limpiarEstadoOperacion()
         dogViewModel.guardarCita(nuevaCita)
     }
 
     private fun observarCarga() {
-
         dogViewModel.isLoading.observe(viewLifecycleOwner) { cargando ->
-
-            binding.progressRazas.visibility =
-                if (cargando) View.VISIBLE else View.GONE
-
+            binding.progressRazas.visibility = if (cargando) View.VISIBLE else View.GONE
             cargandoOperacion = cargando
             validarFormulario()
         }
     }
 
     private fun observarErrores() {
-
         dogViewModel.error.observe(viewLifecycleOwner) { mensaje ->
-
             if (!mensaje.isNullOrBlank()) {
-
                 cargandoRazas = false
-
-                Toast.makeText(
-                    requireContext(),
-                    mensaje,
-                    Toast.LENGTH_LONG
-                ).show()
-
+                Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
                 validarFormulario()
             }
         }
     }
 
     private fun observarGuardado() {
-
         dogViewModel.operacionCompletada.observe(viewLifecycleOwner) { completada ->
-
             if (completada == true) {
-
                 Toast.makeText(
                     requireContext(),
                     "Cita guardada correctamente",
                     Toast.LENGTH_SHORT
                 ).show()
-
                 dogViewModel.limpiarEstadoOperacion()
 
-                findNavController().popBackStack()
+                val navController = findNavController()
+                if (navController.currentDestination?.id == R.id.nuevaCitaFragment) {
+                    navController.popBackStack(R.id.homeCitasFragment, false)
+                }
             }
         }
     }

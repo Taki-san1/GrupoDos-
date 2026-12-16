@@ -16,17 +16,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
+        <ImageButton
             android:id="@+id/btnVolver"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Volver"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#F05861"
-            android:textSize="40sp"
+            android:src="@drawable/ic_flecha_atras"
+            app:tint="#F05861"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />

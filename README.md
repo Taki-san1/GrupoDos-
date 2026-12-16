@@ -99,4 +99,4 @@ Maria Jose Herrera
 
 ## Estado del proyecto
 
-En desarrollo.
+Finalizado.

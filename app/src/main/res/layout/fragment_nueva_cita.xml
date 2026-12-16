@@ -196,7 +196,7 @@
                 android:textStyle="bold"
                 app:backgroundTint="#F05861"
                 app:cornerRadius="24dp"
-                app:icon="@drawable/ic_agregar"
+                app:icon="@drawable/ic_guardar_cita"
                 app:iconGravity="textStart"
                 app:iconPadding="10dp"
                 app:iconTint="#FFFFFF" />

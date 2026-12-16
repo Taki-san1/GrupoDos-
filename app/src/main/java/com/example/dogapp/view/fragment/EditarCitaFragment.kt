@@ -1,6 +1,6 @@
-
 package com.example.dogapp.view.fragment
 
+import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -8,16 +8,16 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Toast
-import androidx.fragment.app.viewModels
 import androidx.fragment.app.Fragment
-import dagger.hilt.android.AndroidEntryPoint
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentEditarCitaBinding
-import com.google.android.material.textfield.TextInputLayout
 import com.example.dogapp.model.Cita
 import com.example.dogapp.utils.Constants
 import com.example.dogapp.viewmodel.DogViewModel
+import com.google.android.material.textfield.TextInputLayout
+import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
@@ -28,13 +28,10 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
     private val dogViewModel: DogViewModel by viewModels()
 
     private var citaOriginal: Cita? = null
+    private var firestoreIdActual: String = ""
     private var listaRazas: List<String> = emptyList()
     private var citaCargada = false
     private val camposVisitados = mutableSetOf<Int>()
-
-    companion object {
-        const val ARG_CITA_FIRESTORE_ID = Constants.CLAVE_CITA_FIRESTORE_ID
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -52,7 +49,8 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
 
     private fun configurarBotonVolver() {
         binding.btnVolver.setOnClickListener {
-            findNavController().navigateUp()
+            // Criterio 1: regresa a Detalle de la Cita.
+            findNavController().popBackStack()
         }
     }
 
@@ -65,7 +63,6 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
                 android.R.layout.simple_dropdown_item_1line,
                 listaRazas
             )
-
             binding.actvRaza.setAdapter(adapter)
             binding.actvRaza.threshold = 2
 
@@ -74,19 +71,14 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
         }
 
         dogViewModel.isLoading.observe(viewLifecycleOwner) { cargando ->
-            binding.progressEdicion.visibility =
-                if (cargando) View.VISIBLE else View.GONE
-
+            binding.progressEdicion.visibility = if (cargando) View.VISIBLE else View.GONE
             validarCampos()
         }
 
         dogViewModel.error.observe(viewLifecycleOwner) { mensaje ->
             if (!mensaje.isNullOrBlank()) {
-                Toast.makeText(
-                    requireContext(),
-                    mensaje,
-                    Toast.LENGTH_LONG
-                ).show()
+                Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
+                validarCampos()
             }
         }
 
@@ -97,7 +89,6 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
                     "Cita actualizada correctamente",
                     Toast.LENGTH_SHORT
                 ).show()
-
                 dogViewModel.limpiarEstadoOperacion()
                 regresarAHome()
             }
@@ -118,19 +109,9 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
         }
 
         campo.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(
-                s: CharSequence?,
-                start: Int,
-                count: Int,
-                after: Int
-            ) = Unit
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
 
-            override fun onTextChanged(
-                s: CharSequence?,
-                start: Int,
-                before: Int,
-                count: Int
-            ) {
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (campo.hasFocus()) camposVisitados.add(campo.id)
                 actualizarErroresCampos()
                 validarCampos()
@@ -140,49 +121,66 @@ class EditarCitaFragment : Fragment(R.layout.fragment_editar_cita) {
         })
     }
 
-
-private fun cargarCita() {
-    val firestoreId = arguments?.getString(ARG_CITA_FIRESTORE_ID).orEmpty()
-
-    if (firestoreId.isBlank()) {
-        Toast.makeText(
-            requireContext(),
-            "No se recibió una cita válida para editar",
-            Toast.LENGTH_LONG
-        ).show()
-
-        binding.btnEditarCita.isEnabled = false
-        return
+    private fun obtenerCitaArgumento(): Cita? {
+        val args = arguments ?: return null
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            args.getSerializable(Constants.CLAVE_CITA, Cita::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            args.getSerializable(Constants.CLAVE_CITA) as? Cita
+        }
     }
 
-    dogViewModel.obtenerCita(firestoreId) { cita ->
+    private fun cargarCita() {
+        val citaArg = obtenerCitaArgumento()
+        val firestoreId = arguments?.getString(Constants.CLAVE_CITA_FIRESTORE_ID)
+            ?.takeIf { it.isNotBlank() }
+            ?: citaArg?.firestoreId.orEmpty()
 
-        if (cita == null) {
-            Toast.makeText(
-                requireContext(),
-                "No se encontró la cita seleccionada",
-                Toast.LENGTH_LONG
-            ).show()
+        firestoreIdActual = firestoreId
 
-            binding.btnEditarCita.isEnabled = false
-            return@obtenerCita
+        if (citaArg != null) {
+            precargarCita(citaArg, firestoreId)
         }
 
-        // Conservar la información original
+        if (firestoreId.isNotBlank()) {
+            dogViewModel.obtenerCita(firestoreId) { citaRemota ->
+                if (!isAdded || _binding == null) return@obtenerCita
+                if (citaRemota != null) {
+                    precargarCita(citaRemota, firestoreId)
+                } else if (citaArg == null) {
+                    Toast.makeText(
+                        requireContext(),
+                        "No se encontró la cita seleccionada",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    binding.btnEditarCita.isEnabled = false
+                }
+            }
+        } else if (citaArg == null) {
+            Toast.makeText(
+                requireContext(),
+                "No se recibió una cita válida para editar",
+                Toast.LENGTH_LONG
+            ).show()
+            binding.btnEditarCita.isEnabled = false
+        }
+    }
+
+    private fun precargarCita(cita: Cita, firestoreId: String) {
         citaOriginal = cita
+        if (firestoreId.isNotBlank()) {
+            firestoreIdActual = firestoreId
+        }
         citaCargada = true
 
-        // Precargar los campos del formulario
         binding.etNombreMascota.setText(cita.nombreMascota)
         binding.actvRaza.setText(cita.raza, false)
         binding.etPropietario.setText(cita.nombrePropietario)
         binding.etTelefono.setText(cita.telefono)
 
-        // Comprobar si el formulario está completo
         validarCampos()
     }
-}
-
 
     private fun configurarBotonEditar() {
         binding.btnEditarCita.setOnClickListener {
@@ -207,13 +205,12 @@ private fun cargarCita() {
         )
 
         val raza = binding.actvRaza.text?.toString()?.trim().orEmpty()
-        val razaValida = listaRazas.any { it.equals(raza, ignoreCase = true) }
-        binding.tilRaza.error = when {
-            binding.actvRaza.id !in camposVisitados -> null
-            raza.isEmpty() -> "Selecciona una raza."
-            !razaValida -> "Selecciona una raza de las sugerencias."
-            else -> null
-        }
+        binding.tilRaza.error =
+            if (binding.actvRaza.id in camposVisitados && raza.isEmpty()) {
+                "Ingresa o selecciona una raza."
+            } else {
+                null
+            }
 
         mostrarErrorSiVacio(
             binding.etPropietario,
@@ -244,21 +241,21 @@ private fun cargarCita() {
         val telefono = binding.etTelefono.text?.toString()?.trim().orEmpty()
 
         return citaCargada &&
-                citaOriginal != null &&
-                nombre.isNotEmpty() &&
-                nombre.length <= 15 &&
-                raza.isNotEmpty() &&
-                propietario.isNotEmpty() &&
-                propietario.length <= 30 &&
-                telefono.isNotEmpty() &&
-                telefono.length <= 10 &&
-                telefono.all { it.isDigit() } &&
-                listaRazas.any { it.equals(raza, ignoreCase = true) }
+            citaOriginal != null &&
+            nombre.isNotEmpty() &&
+            nombre.length <= 15 &&
+            raza.isNotEmpty() &&
+            propietario.isNotEmpty() &&
+            propietario.length <= 30 &&
+            telefono.isNotEmpty() &&
+            telefono.length <= 10 &&
+            telefono.all { it.isDigit() }
     }
 
     private fun validarCampos() {
+        // Criterios 6 y 7: habilitado solo cuando los 4 campos están diligenciados y la cita está cargada.
         binding.btnEditarCita.isEnabled =
-            citaCargada && citaOriginal != null && dogViewModel.isLoading.value != true
+            formularioValido() && dogViewModel.isLoading.value != true
     }
 
     private fun actualizarCita() {
@@ -273,29 +270,28 @@ private fun cargarCita() {
             return
         }
 
-        val cita = citaOriginal ?: return
+        val citaBase = citaOriginal ?: return
+        val idDocumento = firestoreIdActual.ifBlank { citaBase.firestoreId }
 
-        val citaActualizada = cita.copy(
+        // Conserva id, sintoma original e imagenUrl previa hasta que el repositorio resuelva la raza.
+        val citaActualizada = citaBase.copy(
             nombreMascota = binding.etNombreMascota.text.toString().trim(),
             raza = binding.actvRaza.text.toString().trim(),
             nombrePropietario = binding.etPropietario.text.toString().trim(),
             telefono = binding.etTelefono.text.toString().trim()
         ).apply {
-            firestoreId = cita.firestoreId
+            firestoreId = idDocumento
         }
 
+        binding.btnEditarCita.isEnabled = false
         dogViewModel.limpiarEstadoOperacion()
         dogViewModel.actualizarCita(citaActualizada)
     }
 
     private fun regresarAHome() {
         val navController = findNavController()
-
-        // Pila esperada: Home -> Detalle -> Editar.
-        val regresoADetalle = navController.popBackStack()
-
-        if (regresoADetalle) {
-            navController.popBackStack()
+        if (navController.currentDestination?.id == R.id.editarCitaFragment) {
+            navController.popBackStack(R.id.homeCitasFragment, false)
         } else {
             navController.navigateUp()
         }
@@ -306,5 +302,3 @@ private fun cargarCita() {
         _binding = null
     }
 }
-
-

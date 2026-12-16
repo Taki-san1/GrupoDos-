@@ -10,23 +10,21 @@
         android:id="@+id/toolbarEditarCita"
         android:layout_width="0dp"
         android:layout_height="104dp"
-        android:background="@drawable/bg_toolbar_curva_oscuro"
+        android:background="@drawable/bg_toolbar_detalle"
         android:elevation="4dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
+        <ImageButton
             android:id="@+id/btnVolver"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Volver"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#F05861"
-            android:textSize="40sp"
+            android:src="@drawable/ic_flecha_atras"
+            app:tint="#F05861"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -178,7 +176,7 @@
                 android:textStyle="bold"
                 app:backgroundTint="#F05861"
                 app:cornerRadius="24dp"
-                app:icon="@drawable/ic_editar_cita"
+                app:icon="@drawable/ic_editar"
                 app:iconGravity="textStart"
                 app:iconPadding="10dp"
                 app:iconTint="#FFFFFF" />

@@ -85,13 +85,13 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Raza (AutoCompleteTextView con threshold=2 y hint limpio) -->
+            <!-- Raza -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilRaza"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
+                android:layout_marginBottom="26dp"
                 android:hint="Raza"
                 app:boxStrokeColor="#8055A5"
                 app:hintTextColor="#8055A5">
@@ -103,8 +103,6 @@
                     android:completionThreshold="2"
                     android:inputType="textCapWords"
                     android:maxLines="1"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
                     android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -152,13 +150,13 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Síntomas (inicia en "Síntomas" y despliega las 6 opciones) -->
+            <!-- Síntomas -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilSintoma"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
+                android:layout_marginBottom="26dp"
                 android:hint="Síntomas"
                 app:boxStrokeColor="#8055A5"
                 app:hintTextColor="#8055A5">
@@ -171,8 +169,6 @@
                     android:focusable="false"
                     android:inputType="none"
                     android:maxLines="1"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
                     android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
 

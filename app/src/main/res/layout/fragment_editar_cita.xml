@@ -86,25 +86,27 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Raza -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilRaza"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="26dp"
-            android:hint="Raza"
-            app:boxStrokeColor="#8055A5"
-            app:hintTextColor="#8055A5">
-
-        <AutoCompleteTextView
-                android:id="@+id/actvRaza"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilRaza"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:completionThreshold="2"
-                android:inputType="textCapWords"
-                android:maxLines="1"
-                android:singleLine="true" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginBottom="26dp"
+                android:hint="Raza"
+                app:boxStrokeColor="#8055A5"
+                app:hintTextColor="#8055A5">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actvRaza"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="2"
+                    android:inputType="textCapWords"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Nombre del propietario (máx. 30 caracteres) -->
             <com.google.android.material.textfield.TextInputLayout
